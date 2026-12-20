@@ -65,6 +65,22 @@ test.describe('home page smoke tests', () => {
     await expect(page.getByRole('heading', { name: 'Outlook on the Desktop' })).toBeVisible();
   });
 
+  test('custom software page links through to photo-cull and its install commands', async ({
+    page,
+  }) => {
+    await page.goto('/custom-software');
+
+    await page.getByRole('link', { name: 'More about photo-cull' }).click();
+    await expect(page).toHaveURL(/\/photo-cull$/);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('duplicate and blurry');
+
+    await page.getByRole('link', { name: 'Install photo-cull' }).click();
+    await expect(page).toHaveURL(/#install$/);
+    for (const script of ['install.ps1', 'install.sh']) {
+      await expect(page.locator('pre', { hasText: script })).toBeVisible();
+    }
+  });
+
   test('shows the contact section with the email call to action', async ({ page }) => {
     await page.goto('/');
 

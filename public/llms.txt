@@ -10,7 +10,8 @@
 - [UniFi Network Installation](https://smrcomputers.ca/unifi-network-installation): Dedicated page on UniFi installs in Oakville, Mississauga, Burlington, and Georgetown — process, what's included, and FAQ.
 - [Custom PC Builds](https://smrcomputers.ca/custom-pc-builds): Dedicated page on custom desktop builds in Oakville, Mississauga, Burlington, and Georgetown — how a build works, example builds, and FAQ.
 - [Small Business Websites](https://smrcomputers.ca/website-design): Website design, hosting, and maintenance for local businesses, with client work (Firenze Shoes, Whimsy Street Treats) and FAQ.
-- [Custom Small Business Software](https://smrcomputers.ca/custom-software): Tailored tools and integrations for small businesses, featuring Outlook on the Desktop, and FAQ.
+- [Custom Small Business Software](https://smrcomputers.ca/custom-software): Tailored tools and integrations for small businesses, featuring Outlook on the Desktop and photo-cull, and FAQ.
+- [photo-cull](https://smrcomputers.ca/photo-cull): Free, open-source app for Windows and Linux that finds duplicate, similar, and blurry photos and videos locally, with screenshots, install commands, and FAQ.
 - [About](https://smrcomputers.ca/#about): About the owner, Michael Scrivo, and the local one-on-one service model.
 - [Contact](https://smrcomputers.ca/#contact): How to get in touch to start a project.
 

@@ -1,0 +1,239 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+import { site } from '../data/site';
+
+const repo = 'https://github.com/mscrivo/photo-cull';
+
+const installs = [
+  {
+    os: 'Windows 10 or 11',
+    how: 'Open PowerShell from the Start menu, paste this line, and press Enter:',
+    command: 'irm https://raw.githubusercontent.com/mscrivo/photo-cull/main/install.ps1 | iex',
+    after: 'Adds photo-cull to your desktop and Start menu.',
+  },
+  {
+    os: 'Linux',
+    how: 'Paste this line into a terminal and press Enter:',
+    command:
+      'curl -fsSL https://raw.githubusercontent.com/mscrivo/photo-cull/main/install.sh | bash',
+    after:
+      'Adds photo-cull to your app menu and as a command. Needs glibc 2.34 or newer, such as Ubuntu 22.04, Debian 12, or Fedora 35.',
+  },
+];
+
+const shots = [
+  {
+    src: '/images/photo-cull-poor.webp',
+    width: 1280,
+    height: 860,
+    alt: 'photo-cull’s poor quality page: a blurry photo marked for removal beside the sharper shot that stays, and another blurry photo kept because no better shot was found',
+    caption:
+      'A blurry photo isn’t suggested for removal if it’s the only one you have of that moment.',
+  },
+  {
+    src: '/images/photo-cull-quarantine.webp',
+    width: 1280,
+    height: 640,
+    alt: 'photo-cull’s quarantine page: a grid of removed photos, each with a put back checkbox',
+    caption: 'Skim everything you’ve removed and put back anything you want to keep.',
+  },
+];
+
+const steps = [
+  {
+    title: 'Choose a folder',
+    text: 'Start photo-cull and pick the folder with your photos and videos.',
+  },
+  {
+    title: 'Let it scan',
+    text: 'It looks for exact duplicates, similar shots, and blurry or badly exposed ones. Scanning doesn’t change any files.',
+  },
+  {
+    title: 'Review in your browser',
+    text: 'Compare similar shots side by side, zoom them all to the same spot, and choose what to keep.',
+  },
+  {
+    title: 'Quarantine the rest',
+    text: 'Photos you remove move to a separate folder. Put any of them back, or empty the folder yourself once you’re sure.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Are my photos uploaded anywhere?',
+    a: 'No. Scanning and reviewing both happen on your own computer.',
+  },
+  {
+    q: 'Will it delete my photos?',
+    a: 'Not automatically. Photos you remove go to a quarantine folder in your Documents, and they stay there until you empty it.',
+  },
+  {
+    q: 'What if my photos sync to Dropbox or OneDrive?',
+    a: 'Moving a photo to quarantine takes it out of the synced folder, so it’s removed from the cloud copy too. Putting it back returns it to where it came from.',
+  },
+  {
+    q: 'Which file types does it read?',
+    a: 'JPG, PNG, GIF, and HEIC photos, and MP4 and MOV videos. The picture and video halves of a Live Photo are kept, removed, and put back together.',
+  },
+  {
+    q: 'What does it cost?',
+    a: 'Nothing. It’s free and open source under the MIT licence. It relies on a few other free tools, including FFmpeg and Czkawka, which are installed during setup.',
+  },
+  {
+    q: 'How do I update it?',
+    a: 'Run the same install line again.',
+  },
+];
+---
+
+<ServicePage
+  title="photo-cull: Find Duplicate & Blurry Photos"
+  description="photo-cull is a free, open-source app for Windows and Linux that finds duplicate, similar, and blurry photos and videos, then lets you review and quarantine them. Runs entirely on your computer."
+  eyebrow="Free & open source · Windows & Linux"
+  heading="Clear out duplicate and blurry photos"
+  lead={`photo-cull finds the duplicates, near-duplicates, and poor-quality shots in your photo and video folders, then lets you decide what goes. It runs entirely on your own computer. Made by ${site.owner}.`}
+  cta="Install photo-cull"
+  ctaHref="#install"
+  stepsTitle="From cluttered folder to the shots worth keeping"
+  steps={steps}
+  faqs={faqs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">What it looks like</span>
+      <h2 class="section-title">You see every photo before it goes</h2>
+      <div class="shots">
+        <figure class="shot shot-wide">
+          <img
+            src="/images/photo-cull-compare.webp"
+            width="1280"
+            height="480"
+            alt="photo-cull comparing three similar sunflower photos side by side, with one marked keep and two marked remove"
+          />
+          <figcaption>
+            Similar shots appear side by side, with a suggested keeper. Click to change any of them.
+          </figcaption>
+        </figure>
+        {shots.map((shot) => (
+          <figure class="shot">
+            <img
+              src={shot.src}
+              width={shot.width}
+              height={shot.height}
+              loading="lazy"
+              alt={shot.alt}
+            />
+            <figcaption>{shot.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section install" id="install">
+    <div class="container">
+      <span class="eyebrow">Install</span>
+      <h2 class="section-title">One line to install or update</h2>
+      <div class="installs">
+        {installs.map((install) => (
+          <div class="install-card">
+            <h3>{install.os}</h3>
+            <p>{install.how}</p>
+            <pre
+              tabindex="0"
+              aria-label={`${install.os} install command`}
+            ><code>{install.command}</code></pre>
+            <p>{install.after}</p>
+          </div>
+        ))}
+      </div>
+      <p class="source">
+        Source code, release notes, and full instructions are <a href={repo}>on GitHub</a>.
+      </p>
+    </div>
+  </section>
+</ServicePage>
+
+<style>
+  .shots {
+    margin-top: 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+    align-items: start;
+    gap: 1.25rem;
+  }
+
+  .shot {
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg-elevated);
+  }
+
+  .shot-wide {
+    grid-column: 1 / -1;
+  }
+
+  .shot img {
+    width: 100%;
+    height: auto;
+  }
+
+  .shot figcaption {
+    padding: 1rem 1.25rem;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Keep the heading clear of the sticky header when jumping to #install. */
+  .install {
+    scroll-margin-top: 2rem;
+  }
+
+  .installs {
+    margin-top: 2.5rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .install-card {
+    min-width: 0;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .install-card h3 {
+    font-size: 1.12rem;
+  }
+
+  .install-card p,
+  .source {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-top: 0.6rem;
+  }
+
+  .install-card pre {
+    margin: 0.9rem 0 0;
+    padding: 0.9rem 1.1rem;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-elevated);
+    font-size: 0.88rem;
+  }
+
+  /* One click selects the whole command, ready to copy. */
+  .install-card code {
+    font-family: var(--font-mono);
+    user-select: all;
+  }
+
+  .source {
+    margin-top: 1.5rem;
+  }
+</style>

@@ -28,7 +28,9 @@ export interface Service {
 export interface Project {
   name: string;
   url: string;
-  /** 1440x900 screenshot in /public/images. */
+  /** Link label; defaults to "Visit <domain>". */
+  linkText?: string;
+  /** 16:10 screenshot in /public/images, ideally 1440x900. */
   image: string;
   summary: string;
   alt: string;

@@ -19,7 +19,7 @@ const { projects } = Astro.props;
         <h3>{project.name}</h3>
         <p>{project.summary}</p>
         <a class="project-link" href={project.url}>
-          Visit {project.url.replace('https://', '')} →
+          {project.linkText ?? `Visit ${project.url.replace('https://', '')}`} →
         </a>
       </div>
     </article>

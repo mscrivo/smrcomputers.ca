@@ -13,12 +13,25 @@ interface Props {
   heading: string;
   lead: string;
   cta: string;
+  /** Where the intro button goes; defaults to the contact section. */
+  ctaHref?: string;
   stepsTitle: string;
   steps: { title: string; text: string }[];
   faqs: { q: string; a: string }[];
 }
 
-const { title, description, eyebrow, heading, lead, cta, stepsTitle, steps, faqs } = Astro.props;
+const {
+  title,
+  description,
+  eyebrow,
+  heading,
+  lead,
+  cta,
+  ctaHref = '#contact',
+  stepsTitle,
+  steps,
+  faqs,
+} = Astro.props;
 ---
 
 <Layout title={title} description={description}>
@@ -29,7 +42,7 @@ const { title, description, eyebrow, heading, lead, cta, stepsTitle, steps, faqs
         <span class="eyebrow">{eyebrow}</span>
         <h1 class="page-title">{heading}</h1>
         <p class="section-lead">{lead}</p>
-        <a class="btn btn-primary cta" href="#contact">
+        <a class="btn btn-primary cta" href={ctaHref}>
           {cta}
         </a>
       </div>

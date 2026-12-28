@@ -203,7 +203,7 @@ importers:
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.17.0)
       '@playwright/test':
-        specifier: ^1.66.0
+        specifier: ^1.66.1
         version: 1.66.1
       '@typescript/native':
         specifier: npm:typescript@^7.1.2

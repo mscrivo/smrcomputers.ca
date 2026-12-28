@@ -1,5 +1,9 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { test, expect } from '@playwright/test';
 import { site } from '../src/data/site';
+
+const email = `${site.emailUser}@${new URL(site.url).hostname}`;
 
 test.describe('home page smoke tests', () => {
   test('renders the hero, brand, and every service card', async ({ page }) => {
@@ -81,13 +85,27 @@ test.describe('home page smoke tests', () => {
     }
   });
 
-  test('shows the contact section with the email call to action', async ({ page }) => {
+  test('never ships the email address in the built output', () => {
+    const files = readdirSync('dist', { recursive: true, withFileTypes: true }).filter((f) =>
+      f.isFile()
+    );
+    expect(files.length).toBeGreaterThan(0);
+    const leaks = files
+      .map((f) => join(f.parentPath, f.name))
+      .filter((path) => readFileSync(path, 'utf8').includes(email));
+    expect(leaks).toEqual([]);
+  });
+
+  test('reveals the email address only when the contact button is clicked', async ({ page }) => {
     await page.goto('/');
 
     await expect(page.getByRole('heading', { name: 'Have a project in mind?' })).toBeVisible();
-    await expect(page.getByRole('link', { name: `Email ${site.email}` })).toHaveAttribute(
+    expect(await page.content()).not.toContain(email);
+
+    await page.getByRole('link', { name: 'Email me' }).click();
+    await expect(page.getByRole('link', { name: `Email ${email}` })).toHaveAttribute(
       'href',
-      `mailto:${site.email}`
+      `mailto:${email}`
     );
   });
 });

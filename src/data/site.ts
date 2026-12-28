@@ -12,7 +12,8 @@ export const site = {
   region: 'Halton & Peel Region (Oakville, Mississauga, Burlington, Georgetown)',
   cities: ['Oakville', 'Mississauga', 'Burlington', 'Georgetown'],
   url: 'https://smrcomputers.ca',
-  email: 'info@smrcomputers.ca',
+  /** Mailbox name only: the full address must never appear in source or built output (spam scrapers). */
+  emailUser: 'info',
   owner: 'Michael Scrivo',
 } as const;
 

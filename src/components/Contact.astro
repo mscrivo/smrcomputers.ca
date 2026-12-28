@@ -12,15 +12,38 @@ import { site } from '../data/site';
         Tell me what you’re trying to do and I’ll get back to you with honest advice and a clear
         next step. Serving the {site.region}.
       </p>
-      <a class="btn btn-primary contact-btn" href={`mailto:${site.email}`}>
-        Email {site.email}
+      <a
+        class="btn btn-primary contact-btn"
+        href="#contact"
+        data-user={site.emailUser}
+        data-host={new URL(site.url).hostname}
+      >
+        Email me
       </a>
+      <noscript>
+        <p class="contact-note">Write to “{site.emailUser}” at this website’s domain name.</p>
+      </noscript>
       <p class="contact-note">
         Prefer to write it out? Send the details and I’ll follow up promptly.
       </p>
     </div>
   </div>
 </section>
+
+<script>
+  // The address is only assembled on click, so scrapers never see it in the page.
+  // The same click then follows the new mailto: href.
+  const link = document.querySelector<HTMLAnchorElement>('.contact-btn');
+  link?.addEventListener(
+    'click',
+    () => {
+      const address = `${link.dataset.user}@${link.dataset.host}`;
+      link.href = `mailto:${address}`;
+      link.textContent = `Email ${address}`;
+    },
+    { once: true }
+  );
+</script>
 
 <style>
   .contact-card {
